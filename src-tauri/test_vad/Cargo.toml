@@ -1,0 +1,14 @@
+[package]
+name = "test_vad"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+log = "0.4"
+env_logger = "0.11"
+ndarray = "0.15"
+onnxruntime = "0.0.14"
+
+[[bin]]
+name = "test_vad"
+path = "src/main.rs"

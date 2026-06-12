@@ -1,0 +1,190 @@
+/* Thinking 组件样式 */
+.think-container {
+  margin-bottom: 12px;
+  width: 100%;
+  color: #666;
+  transition: color 0.2s ease;
+}
+
+.think-container:hover {
+  color: #333;
+}
+
+.think-header {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  user-select: text;
+}
+
+.think-header:hover {
+  color: #333;
+}
+
+/* 灯泡图标 */
+.think-bulb {
+  width: 12px;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: opacity 0.2s ease;
+  fill: currentColor;
+  will-change: opacity;
+}
+
+.think-header.collapsed .think-bulb {
+  opacity: 1;
+}
+
+.think-header.expanded .think-bulb {
+  opacity: 0;
+}
+
+.think-header:hover .think-bulb {
+  opacity: 0;
+}
+
+/* 箭头图标 */
+.think-arrow {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  transition: all 0.2s ease;
+  will-change: opacity, transform;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.think-header.collapsed .think-arrow {
+  transform: rotate(-90deg);
+  opacity: 0;
+}
+
+.think-header.expanded .think-arrow {
+  transform: rotate(0);
+  opacity: 1;
+}
+
+.think-header:hover .think-arrow {
+  opacity: 1;
+}
+
+/* 标题 */
+.think-title {
+  margin-left: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  user-select: text;
+}
+
+/* 内容区域 */
+.think-content {
+  font-size: 12px;
+  color: #666;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 6px;
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  margin-left: 24px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.think-content.collapsed {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.think-content.expanded {
+  max-height: 150px;
+  opacity: 1;
+  overflow-y: auto;
+}
+
+/* 滚动条样式 */
+.think-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.think-content::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+.think-content::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.3);
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+.think-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.5);
+}
+
+/* Firefox 滚动条样式 */
+.think-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.3) transparent;
+}
+
+/* 思考文本 */
+.think-text {
+  padding: 12px;
+  line-height: 1.4;
+  user-select: text;
+  white-space: pre-wrap;
+  opacity: 0.75;
+  transition: transform 0.3s ease;
+}
+
+/* 渐变遮罩（折叠时显示） */
+.think-gradient {
+  position: absolute;
+  inset-x: 0;
+  top: -4px;
+  height: 16px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, white, transparent);
+}
+
+/* 暗色模式 */
+@media (prefers-color-scheme: dark) {
+  .think-container {
+    color: #aaa;
+  }
+  
+  .think-container:hover {
+    color: #ddd;
+  }
+  
+  .think-header:hover {
+    color: #ddd;
+  }
+  
+  .think-content {
+    background: rgba(255, 255, 255, 0.03);
+    color: #aaa;
+  }
+  
+  .think-content::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.4);
+  }
+  
+  .think-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(128, 128, 128, 0.6);
+  }
+  
+  .think-content {
+    scrollbar-color: rgba(128, 128, 128, 0.4) transparent;
+  }
+  
+  .think-gradient {
+    background: linear-gradient(to bottom, #1f1f1f, transparent);
+  }
+}

@@ -1,0 +1,25 @@
+.chatgpt-waveform {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 48px;
+  padding: 8px 16px;
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+/* ✅ 关键：以中心线为基准 */
+.waveform-dot {
+  width: 6px;
+  background-color: #9ca3af;
+  border-radius: 3px;
+  flex-shrink: 0;
+
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}

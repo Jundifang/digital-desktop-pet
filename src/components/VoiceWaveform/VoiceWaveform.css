@@ -1,0 +1,25 @@
+.voice-waveform {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  padding: 4px 8px;
+  background: transparent;
+  pointer-events: none;
+  user-select: none;
+  z-index: 10;
+}
+
+.waveform-bar {
+  width: 4px;
+  min-height: 4px;
+  max-height: 100%;
+  background: linear-gradient(to top, #cccccc, #ffffff);
+  border-radius: 2px;
+  transition: height 0.1s ease-out;
+}
